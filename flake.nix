@@ -2,8 +2,7 @@
   description = "nixos configs";
 
   inputs = {
-    nixpkgs-26-05.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-26-11.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
@@ -17,7 +16,7 @@
   };
 
   outputs =
-    { self, nixpkgs-26-05, nixpkgs-25-11, nixpkgs-small, nixos-hardware, nixos-wsl, ... }@inputs:
+    { self, nixpkgs-26-11, nixpkgs-small, nixos-hardware, nixos-wsl, ... }@inputs:
     let
       # Fresh packages (e.g. AI agent CLIs) that shouldn't wait for the
       # stable release cycle.
@@ -26,7 +25,7 @@
         config.allowUnfree = true;
       };
     in {
-      nixosConfigurations.procyon-nixos = nixpkgs-26-05.lib.nixosSystem {
+      nixosConfigurations.procyon-nixos = nixpkgs-26-11.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs unstable-pkgs; };
         modules = [
@@ -39,7 +38,7 @@
           ./procyon/configuration.nix
         ];
       };
-      nixosConfigurations.miaucloud-nixos = nixpkgs-26-05.lib.nixosSystem {
+      nixosConfigurations.miaucloud-nixos = nixpkgs-26-11.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs unstable-pkgs; };
         modules = [
@@ -50,7 +49,7 @@
           ./miaucloud/users.nix
         ];
       };
-      nixosConfigurations.miaudesk-nixos = nixpkgs-26-05.lib.nixosSystem {
+      nixosConfigurations.miaudesk-nixos = nixpkgs-26-11.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs unstable-pkgs; };
         modules = [
@@ -62,7 +61,7 @@
           ./miaudesk/configuration.nix
         ];
       };
-      nixosConfigurations.miaupad-nixos = nixpkgs-25-11.lib.nixosSystem {
+      nixosConfigurations.miaupad-nixos = nixpkgs-26-11.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs unstable-pkgs; };
         modules = [
