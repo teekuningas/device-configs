@@ -10,6 +10,12 @@ let
       # /etc/containers config written by the stable NixOS module (it honors
       # the rootful graphroot and rejects v1 registries.conf).
       podman = pkgs.podman;
+      # Use nixpkgs' binary-cached opencode instead: agent-sandbox pins
+      # upstream opencode v2.0.22, whose node_modules FOD fails to build with
+      # bun >= 1.4.4 ("failed applying patch ... @silvia-odwyer/photon-node").
+      # Taken from unstable-small so every host gets the same, current version
+      # (26.05's opencode is older than agent-sandbox's pin).
+      opencode = unstable-pkgs.opencode;
       cacert = prev.cacert // {
         override = args: prev.cacert.override (
           let origArgs = if builtins.isFunction args then args prev.cacert else args;
@@ -30,7 +36,6 @@ in
   # AI coding agent CLIs, kept fresh from nixos-unstable-small.
   nixpkgs.overlays = [
     (final: prev: {
-      opencode = unstable-pkgs.opencode;
       claude-code = unstable-pkgs.claude-code;
       pi-coding-agent = unstable-pkgs.pi-coding-agent;
       antigravity-cli = unstable-pkgs.antigravity-cli;

@@ -41,7 +41,7 @@
     defaultSession = "none+awesome";
   };
   services.xserver.displayManager.sessionCommands = ''
-    ${pkgs.xorg.xrdb}/bin/xrdb -merge <<< "XTerm*termName: xterm-256color"
+    ${pkgs.xrdb}/bin/xrdb -merge <<< "XTerm*termName: xterm-256color"
   '';
 
   # Enable the X11 windowing system.
@@ -117,7 +117,7 @@
     upower
     antigravity-cli
     udevil
-    xfce.xfce4-terminal
+    xfce4-terminal
     pulsemixer
     pavucontrol
     xlayoutdisplay

@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs-26-11.url = "github:NixOS/nixpkgs/nixos-26.11";
+    # miaudesk stays on 26.05 until NixOS-WSL has a release-26.11 branch.
+    nixpkgs-26-05.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
@@ -16,7 +18,7 @@
   };
 
   outputs =
-    { self, nixpkgs-26-11, nixpkgs-small, nixos-hardware, nixos-wsl, ... }@inputs:
+    { self, nixpkgs-26-11, nixpkgs-26-05, nixpkgs-small, nixos-hardware, nixos-wsl, ... }@inputs:
     let
       # Fresh packages (e.g. AI agent CLIs) that shouldn't wait for the
       # stable release cycle.
@@ -49,7 +51,7 @@
           ./miaucloud/users.nix
         ];
       };
-      nixosConfigurations.miaudesk-nixos = nixpkgs-26-11.lib.nixosSystem {
+      nixosConfigurations.miaudesk-nixos = nixpkgs-26-05.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs unstable-pkgs; };
         modules = [

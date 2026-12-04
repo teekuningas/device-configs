@@ -41,12 +41,12 @@
         glib
         libGL
         libxkbcommon
-        xorg.libxcb
-        xorg.libX11
-        xorg.xcbutilwm
-        xorg.xcbutilimage
-        xorg.xcbutilkeysyms
-        xorg.xcbutilrenderutil
+        libxcb
+        libx11
+        libxcb-wm
+        libxcb-image
+        libxcb-keysyms
+        libxcb-render-util
       ]
     );
   };
