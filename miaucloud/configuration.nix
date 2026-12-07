@@ -157,10 +157,6 @@ in
       reverse_proxy http://localhost:3012
     '';
 
-    virtualHosts."sartre.suvannossa.fi".extraConfig = ''
-      reverse_proxy http://localhost:3013
-    '';
-
     virtualHosts."imdb.suvannossa.fi".extraConfig = ''
       reverse_proxy http://localhost:3014
     '';
@@ -443,12 +439,6 @@ in
         ports = [ "127.0.0.1:3012:80" ];
         autoStart = true;
         extraOptions = ns 15 ++ nginxCaps;
-      };
-      sartre = {
-        image = "ghcr.io/teekuningas/sartre:v0.41";
-        ports = [ "127.0.0.1:3013:80" ];
-        autoStart = true;
-        extraOptions = ns 16 ++ nginxCaps;
       };
       imdbDemographics = {
         image = "ghcr.io/teekuningas/imdb-demographics:v1";
