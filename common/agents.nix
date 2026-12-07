@@ -16,6 +16,10 @@ let
       # Taken from unstable-small so every host gets the same, current version
       # (26.05's opencode is older than agent-sandbox's pin).
       opencode = unstable-pkgs.opencode;
+      codex =
+        if lib.functionArgs prev.codex.override ? libz
+        then prev.codex.override { libz = final.zlib; }
+        else prev.codex;
       cacert = prev.cacert // {
         override = args: prev.cacert.override (
           let origArgs = if builtins.isFunction args then args prev.cacert else args;
