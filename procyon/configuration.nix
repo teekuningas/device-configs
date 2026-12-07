@@ -132,7 +132,7 @@ in
   environment.systemPackages = with pkgs; [
     weechat
     pnpm
-    obsidian
+    unstable-pkgs.obsidian
     powertop
     spotify
     teams-for-linux
