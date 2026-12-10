@@ -35,3 +35,7 @@ sudo nixos-rebuild switch
 
 The flake pins all inputs via `flake.lock`; run `nix flake update` and commit
 the result to roll the pins forward.
+
+On `miaucloud-nixos`, https://www.suvannossa.fi/ is the preferred site address.
+The bare domain permanently redirects to `www`, preserving the path and query
+string. Run `sh miaucloud/scripts/check-sites.sh` after deployment to check it.

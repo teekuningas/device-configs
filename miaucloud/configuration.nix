@@ -223,8 +223,7 @@ in
     '';
 
     virtualHosts."suvannossa.fi".extraConfig = ''
-      root * /var/data/static/suvannossa.fi
-      file_server
+      redir https://www.suvannossa.fi{uri} 308
     '';
 
     virtualHosts."www.suvannossa.fi".extraConfig = ''
