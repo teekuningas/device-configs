@@ -406,7 +406,7 @@ in
         environment = { LUONTOPELI_HOST = "0.0.0.0"; };
       };
       vellubot = {
-        image = "ghcr.io/teekuningas/vellubot/vellubot:v0.32.0";
+        image = "ghcr.io/teekuningas/vellubot/vellubot:v0.33.0";
         autoStart = true;
         extraOptions = ns 13 ++ [ "--env-file=/var/data/.secrets/vellubot.env" ];
         environment = {
